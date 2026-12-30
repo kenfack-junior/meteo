@@ -47,4 +47,4 @@ export interface Meteo {
   vent: number;
   heures: PrevisionHeure[];
   jours: PrevisionJour[];
-}g
+}
