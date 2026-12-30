@@ -1,13 +1,13 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <title>MeteoApp</title>
-  <base href="/">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
-</head>
-<body>
-  <app-root></app-root>
-</body>
-</html>
+<nav>
+  <a routerLink="/" routerLinkActive="actif" [routerLinkActiveOptions]="{ exact: true }">Recherche</a>
+  <a routerLink="/comparer" routerLinkActive="actif">Comparer</a>
+  <a routerLink="/favoris" routerLinkActive="actif">Favoris</a>
+</nav>
+
+<main>
+  <router-outlet />
+</main>
+
+<footer>
+  Données : <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0)
+</footer>

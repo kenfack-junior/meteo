@@ -1,0 +1,36 @@
+<h1>Chercher une ville</h1>
+
+<input #champ [value]="terme()" (keydown.enter)="chercher(champ.value)" placeholder="Ex. : Douala" />
+<button type="button" (click)="chercher(champ.value)">Chercher</button>
+
+@if (resultats.isLoading()) {
+  <p>Chargement…</p>
+} @else if (resultats.error()) {
+  <p>La recherche a échoué. Vérifie ta connexion puis réessaie.</p>
+} @else if (resultats.hasValue()) {
+  @if (villes().length === 0) {
+    <p>Aucune ville trouvée.</p>
+  } @else {
+    <label>
+      Pays :
+      <select #choix (change)="pays.set(choix.value)">
+        <option value="">Tous</option>
+        @for (p of listePays(); track p) {
+          <option [value]="p">{{ p }}</option>
+        }
+      </select>
+    </label>
+
+    <ul>
+      @for (v of villesFiltrees(); track v.id) {
+        <li>
+          <a [routerLink]="['/ville', v.id]">{{ v.name }}</a>
+          ({{ v.admin1 }} {{ v.country }})
+          <button type="button" (click)="favoris.basculer(v)">
+            {{ favoris.contient(v.id) ? 'Retirer des favoris' : 'Ajouter aux favoris' }}
+          </button>
+        </li>
+      }
+    </ul>
+  }
+}
